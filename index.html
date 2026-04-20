@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuyển Video Editor Freelancer · Nghề Nặng Nghệ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0A0A;
+    --ink-2: #141414;
+    --ink-3: #1C1C1C;
+    --cream: #F5F0E8;
+    --cream-dim: #C8C1B4;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8C6D2A;
+    --rust: #B5432A;
+    --forest: #2A4A3A;
+    --warm-gray: #8A7F74;
+    --light-gray: #D4CECC;
+    --line: rgba(201,168,76,0.18);
+    --line-soft: rgba(245,240,232,0.08);
+
+    --display: 'Playfair Display', Georgia, serif;
+    --body: 'Be Vietnam Pro', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Film grain overlay */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .nav-logo em { font-style: italic; font-weight: 400; color: var(--cream); }
+  .nav-tagline {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 140px 60px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 80% 40%, rgba(201,168,76,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 70% at 10% 90%, rgba(42,74,58,0.15) 0%, transparent 60%);
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(44px, 5.5vw, 76px);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+  h1 em {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 700;
+  }
+  .hero-desc {
+    color: var(--cream-dim);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .hero-meta-row {
+    display: flex; gap: 32px; flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .hero-meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+  .hero-meta-val {
+    font-family: var(--display);
+    font-size: 20px;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* Hero stats right */
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--line);
+    padding: 26px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+  }
+  .stat-card:hover {
+    border-color: rgba(201,168,76,0.45);
+    transform: translateX(6px);
+    background: rgba(201,168,76,0.04);
+  }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-num em { font-style: italic; font-weight: 400; }
+  .stat-label {
+    font-size: 13px;
+    color: var(--cream-dim);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── SECTION ─── */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 60px;
+    position: relative;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: rgba(201,168,76,0.4);
+  }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(34px, 4vw, 54px);
+    color: var(--cream);
+    line-height: 1.15;
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+  h2 em { color: var(--gold); font-style: italic; font-weight: 700; }
+  .section-desc {
+    color: var(--cream-dim);
+    font-size: 16px;
+    max-width: 620px;
+    margin-bottom: 56px;
+    line-height: 1.75;
+  }
+
+  /* Divider */
+  .divider {
+    max-width: 1080px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3) 30%, rgba(201,168,76,0.3) 70%, transparent);
+  }
+
+  /* ─── ABOUT BRAND ─── */
+  .about-brand {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  }
+  .brand-quote {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .brand-quote-mark {
+    font-family: var(--display);
+    font-size: 120px;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.25;
+    line-height: 0.4;
+    margin-bottom: 20px;
+  }
+  .brand-quote-text {
+    font-family: var(--display);
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+  .brand-quote-text strong { color: var(--gold); font-weight: 700; }
+  .brand-quote-sig {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+  .brand-channels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .channel-card {
+    padding: 28px 24px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.25s;
+  }
+  .channel-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.04);
+    transform: translateY(-3px);
+  }
+  .channel-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .channel-name {
+    font-family: var(--display);
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .channel-desc {
+    font-size: 12px;
+    color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  /* ─── WORKFLOW ─── */
+  .workflow-stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .stage {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    padding: 44px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stage::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 3px;
+    background: var(--gold);
+  }
+  .stage-header {
+    display: flex; align-items: baseline; gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .stage-num {
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.3;
+    font-style: italic;
+  }
+  .stage-meta {
+    flex: 1;
+  }
+  .stage-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .stage-title {
+    font-family: var(--display);
+    font-size: 24px;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  .stage-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stage-list li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 14px;
+    color: var(--cream-dim);
+    line-height: 1.65;
+  }
+  .stage-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .stage-list li strong { color: var(--cream); font-weight: 600; }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-col {
+    background: var(--ink-2);
+    border: 1px solid var(--line-soft);
+    padding: 36px 32px;
+    transition: border-color 0.3s;
+  }
+  .skill-col:hover { border-color: var(--line); }
+  .skill-col.must-have { border-color: rgba(201,168,76,0.3); }
+  .skill-col-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .skill-col-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .skill-col-title {
+    font-family: var(--display);
+    font-size: 18px;
+    color: var(--cream);
+    font-style: italic;
+  }
+  .skill-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .skill-list li {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--cream-dim);
+    padding-left: 18px;
+    position: relative;
+  }
+  .skill-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+  }
+  .skill-list li strong { color: var(--cream); font-weight: 600; }
+  .skill-list li em { font-style: normal; color: var(--gold); font-weight: 500; }
+
+  /* ─── COMPENSATION ─── */
+  .comp-hero {
+    background: linear-gradient(135deg, var(--ink-2) 0%, var(--ink-3) 100%);
+    border: 1px solid var(--line);
+    padding: 56px 48px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .comp-hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    position: relative; z-index: 2;
+  }
+  .comp-card {
+    padding: 32px;
+    background: rgba(10,10,10,0.6);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .comp-card.primary {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, rgba(10,10,10,0.6) 100%);
+  }
+  .comp-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .comp-title {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .comp-price {
+    font-family: var(--display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .comp-price span { font-size: 18px; font-weight: 400; color: var(--cream-dim); font-style: italic; }
+  .comp-desc {
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.65;
+  }
+
+  /* Bonus row */
+  .bonus-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .bonus-card {
+    background: var(--ink-2);
+    border: 1px solid var(--line-soft);
+    padding: 26px 24px;
+    transition: all 0.25s;
+  }
+  .bonus-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .bonus-icon {
+    font-family: var(--display);
+    font-size: 28px;
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .bonus-title {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .bonus-desc {
+    font-size: 12px;
+    color: var(--cream-dim);
+    line-height: 1.6;
+  }
+  .bonus-desc strong { color: var(--gold); }
+
+  /* Payment note */
+  .payment-note {
+    background: rgba(201,168,76,0.05);
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .payment-item {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .payment-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .payment-val {
+    font-size: 14px;
+    color: var(--cream);
+  }
+  .payment-val strong { font-family: var(--display); font-size: 22px; color: var(--gold); font-style: italic; display: block; margin-top: 2px; }
+
+  /* ─── COMMITMENTS ─── */
+  .commit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .commit-card {
+    background: var(--ink-2);
+    border: 1px solid var(--line-soft);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .commit-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    font-style: italic;
+  }
+  .commit-card:hover {
+    border-color: var(--line);
+    background: rgba(201,168,76,0.02);
+  }
+  .commit-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    position: relative; z-index: 2;
+  }
+  .commit-title {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 20px;
+    line-height: 1.3;
+    position: relative; z-index: 2;
+  }
+  .commit-title em { color: var(--gold); font-style: italic; }
+  .commit-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 12px;
+    position: relative; z-index: 2;
+  }
+  .commit-list li {
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+  .commit-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .commit-list li strong { color: var(--cream); }
+
+  /* ─── KPI ─── */
+  .kpi-table {
+    background: var(--ink-2);
+    border: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: 60px 2.5fr 1fr 1fr;
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--line-soft);
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .kpi-row:last-child { border-bottom: none; }
+  .kpi-row:hover { background: rgba(201,168,76,0.03); }
+  .kpi-row.header {
+    background: rgba(201,168,76,0.08);
+    border-bottom: 1px solid var(--line);
+  }
+  .kpi-row.header > div {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .kpi-num {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 700;
+  }
+  .kpi-name {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 500;
+  }
+  .kpi-weight, .kpi-target {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cream-dim);
+  }
+  .kpi-weight strong, .kpi-target strong { color: var(--gold); font-weight: 500; }
+
+  /* ─── TERMINATION ─── */
+  .term-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .term-block {
+    padding: 36px 32px;
+    border: 1px solid var(--line-soft);
+    position: relative;
+  }
+  .term-block.danger {
+    border-color: rgba(181,67,42,0.3);
+    background: linear-gradient(180deg, rgba(181,67,42,0.03) 0%, transparent 100%);
+  }
+  .term-block.danger .term-tag { color: var(--rust); }
+  .term-block.danger .term-tag::before { background: var(--rust); }
+  .term-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .term-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+  .term-title {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+  .term-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .term-list li {
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.65;
+    padding-left: 22px;
+    position: relative;
+  }
+  .term-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 0; top: 1px;
+    color: var(--rust);
+    font-size: 11px;
+  }
+  .term-block:not(.danger) .term-list li::before {
+    content: '✓';
+    color: var(--gold);
+  }
+
+  /* ─── APPLY ─── */
+  .apply-section {
+    background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .apply-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .apply-checklist {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-top: 28px;
+  }
+  .apply-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.02);
+    border-left: 2px solid var(--gold);
+  }
+  .apply-item-num {
+    font-family: var(--display);
+    font-size: 24px;
+    color: var(--gold);
+    font-style: italic;
+    line-height: 1;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .apply-item-body {
+    flex: 1;
+  }
+  .apply-item-title {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .apply-item-desc {
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.55;
+  }
+
+  .contact-card {
+    background: var(--ink-3);
+    border: 1px solid var(--gold);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .contact-title {
+    font-family: var(--display);
+    font-size: 32px;
+    color: var(--cream);
+    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .contact-title em { color: var(--gold); }
+  .contact-list {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-bottom: 32px;
+  }
+  .contact-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .contact-val {
+    font-size: 13px;
+    color: var(--cream);
+    flex: 1;
+  }
+  .contact-val strong { display: block; font-family: var(--mono); font-size: 10px; color: var(--warm-gray); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2px; font-weight: 400; }
+  .contact-cta {
+    display: block;
+    text-align: center;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .contact-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 80px 60px 48px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-sig {
+    font-family: var(--display);
+    font-size: 28px;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+  .footer-tagline {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 32px;
+  }
+  .footer-rule {
+    max-width: 300px;
+    margin: 0 auto 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+  }
+  .footer-note {
+    font-size: 12px;
+    color: var(--warm-gray);
+    font-style: italic;
+  }
+
+  /* ─── RESPONSIVE ─── */
+
+  /* ── TABLET & SMALL LAPTOP (≤ 980px) ── */
+  @media (max-width: 980px) {
+    body { font-size: 14px; }
+
+    /* Nav */
+    nav { padding: 0 20px; height: 58px; }
+    .nav-logo { font-size: 17px; }
+    .nav-tagline { font-size: 9px; letter-spacing: 0.18em; }
+
+    /* Section spacing */
+    section { padding: 72px 24px; }
+
+    /* Hero */
+    .hero { padding: 110px 24px 72px; min-height: auto; }
+    .hero-inner { grid-template-columns: 1fr; gap: 44px; }
+    .hero-tag { margin-bottom: 22px; }
+    .hero-desc { font-size: 15px; max-width: 100%; margin-bottom: 32px; }
+    .hero-meta-row { gap: 24px 32px; padding-top: 24px; }
+    .hero-meta-val { font-size: 17px; }
+    .stat-card { padding: 22px 24px; }
+    .stat-num { font-size: 38px; }
+
+    /* Section headers */
+    .section-desc { font-size: 15px; margin-bottom: 44px; }
+
+    /* Brand */
+    .brand-quote { padding: 24px 0; }
+    .brand-quote-mark { font-size: 96px; margin-bottom: 14px; }
+    .brand-channels { grid-template-columns: 1fr; max-width: 100%; margin-top: 48px; gap: 16px; }
+    .channel-card { padding: 22px 22px; }
+
+    /* Workflow */
+    .workflow-stages { grid-template-columns: 1fr; gap: 24px; }
+    .stage { padding: 36px 28px; }
+    .stage-num { font-size: 52px; }
+    .stage-title { font-size: 21px; }
+
+    /* Skills */
+    .skills-grid { grid-template-columns: 1fr; gap: 20px; }
+    .skill-col { padding: 28px 26px; }
+
+    /* Compensation */
+    .comp-hero { padding: 36px 28px; margin-bottom: 32px; }
+    .comp-grid { grid-template-columns: 1fr; gap: 20px; }
+    .comp-card { padding: 26px 24px; }
+    .comp-price { font-size: 40px; }
+    .bonus-row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; }
+    .payment-note { grid-template-columns: 1fr; gap: 20px; padding: 22px 24px; }
+
+    /* Commitments */
+    .commit-grid { grid-template-columns: 1fr; gap: 20px; }
+    .commit-card { padding: 28px 26px; }
+    .commit-card::before { font-size: 52px; top: 16px; right: 20px; }
+    .commit-title { font-size: 20px; }
+
+    /* Termination */
+    .term-wrap { grid-template-columns: 1fr; gap: 20px; }
+    .term-block { padding: 28px 26px; }
+
+    /* Footer */
+    footer { padding: 60px 24px 40px; }
+  }
+
+  /* ── MOBILE (≤ 680px) ── */
+  @media (max-width: 680px) {
+    body { font-size: 14px; line-height: 1.65; }
+
+    /* Nav — on very small screens, hide tagline and center logo */
+    nav { padding: 0 18px; height: 54px; }
+    .nav-logo { font-size: 16px; }
+    .nav-tagline { display: none; }
+
+    /* Section spacing — tighter padding, full focus on content */
+    section { padding: 60px 20px; }
+
+    /* Hero */
+    .hero { padding: 92px 20px 60px; }
+    .hero-inner { gap: 36px; }
+    .hero-tag { font-size: 10px; margin-bottom: 18px; }
+    h1 { font-size: 38px; line-height: 1.1; margin-bottom: 22px; }
+    .hero-desc { font-size: 14.5px; line-height: 1.7; margin-bottom: 28px; }
+    .hero-meta-row { flex-direction: column; gap: 18px; padding-top: 22px; }
+    .hero-meta-val { font-size: 16px; }
+    .stat-card { padding: 20px 22px; }
+    .stat-num { font-size: 34px; margin-bottom: 6px; }
+    .stat-label { font-size: 12px; }
+
+    /* H2 globally */
+    h2 { font-size: 28px; line-height: 1.2; margin-bottom: 14px; }
+    .section-tag { font-size: 10px; margin-bottom: 16px; }
+    .section-desc { font-size: 14px; margin-bottom: 36px; }
+
+    /* Brand */
+    .brand-quote-mark { font-size: 72px; }
+    .brand-quote-text { font-size: 20px; line-height: 1.5; margin-bottom: 22px; }
+    .brand-quote-sig { font-size: 10px; }
+    .channel-name { font-size: 17px; }
+    .channel-desc { font-size: 11.5px; }
+
+    /* Workflow stages */
+    .stage { padding: 28px 22px; }
+    .stage-header { gap: 12px; margin-bottom: 22px; padding-bottom: 18px; }
+    .stage-num { font-size: 42px; }
+    .stage-title { font-size: 18px; }
+    .stage-label { font-size: 9px; }
+    .stage-list li { font-size: 13px; padding-left: 22px; }
+
+    /* Skills */
+    .skill-col { padding: 24px 22px; }
+    .skill-col-title { font-size: 16px; }
+    .skill-list li { font-size: 12.5px; }
+
+    /* Compensation */
+    .comp-hero { padding: 28px 22px; }
+    .comp-card { padding: 22px 20px; }
+    .comp-title { font-size: 19px; margin-bottom: 10px; }
+    .comp-price { font-size: 36px; }
+    .comp-price span { font-size: 15px; }
+    .comp-desc { font-size: 12.5px; }
+    .bonus-card { padding: 22px 20px; }
+    .bonus-icon { font-size: 24px; }
+    .bonus-title { font-size: 13.5px; }
+    .bonus-desc { font-size: 11.5px; }
+    .payment-note { padding: 20px 22px; border-left-width: 2px; }
+    .payment-val { font-size: 13px; }
+    .payment-val strong { font-size: 19px; }
+
+    /* Commitments */
+    .commit-card { padding: 24px 22px; }
+    .commit-card::before { font-size: 44px; top: 14px; right: 18px; }
+    .commit-tag { font-size: 9px; }
+    .commit-title { font-size: 18px; margin-bottom: 16px; }
+    .commit-list li { font-size: 12.5px; }
+
+    /* Termination */
+    .term-block { padding: 24px 22px; }
+    .term-title { font-size: 19px; margin-bottom: 14px; }
+    .term-list li { font-size: 12.5px; }
+
+    /* Divider margin */
+    .divider { margin: 0 20px; }
+
+    /* Footer */
+    footer { padding: 48px 20px 32px; }
+    .footer-sig { font-size: 24px; }
+    .footer-tagline { font-size: 10px; }
+    .footer-note { font-size: 11px; }
+  }
+
+  /* ── SMALL MOBILE (≤ 420px) ── */
+  @media (max-width: 420px) {
+    /* Extra tight spacing on very small phones */
+    nav { padding: 0 14px; }
+    section { padding: 52px 16px; }
+    .hero { padding: 86px 16px 52px; }
+    .divider { margin: 0 16px; }
+    footer { padding: 44px 16px 28px; }
+
+    /* Keep headings readable but not overwhelming */
+    h1 { font-size: 34px; }
+    h2 { font-size: 25px; }
+    .brand-quote-text { font-size: 18px; }
+    .comp-price { font-size: 32px; }
+    .stat-num { font-size: 30px; }
+    .stage-num { font-size: 36px; }
+
+    /* Slightly smaller cards */
+    .stat-card { padding: 18px 18px; }
+    .stage { padding: 24px 18px; }
+    .skill-col { padding: 22px 18px; }
+    .comp-hero { padding: 22px 18px; }
+    .comp-card { padding: 20px 18px; }
+    .bonus-card { padding: 20px 18px; }
+    .payment-note { padding: 18px 18px; }
+    .commit-card { padding: 22px 18px; }
+    .term-block { padding: 22px 18px; }
+    .channel-card { padding: 20px 18px; }
+
+    /* Reduce gap of hero stats */
+    .hero-stats { gap: 14px; }
+  }
+
+  /* ── PREVENT HORIZONTAL OVERFLOW ON ANY SCREEN ── */
+  @media (max-width: 980px) {
+    body, html { overflow-x: hidden; }
+    h1, h2, .brand-quote-text, .comp-price, .stat-num, .stage-num {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nghề <em>Nặng Nghệ</em></div>
+  <div class="nav-tagline">Tuyển Video Editor Freelancer</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Tuyển dụng · Freelancer</div>
+      <h1>Tìm người dựng<br>những <em>câu chuyện</em><br>có sức nặng.</h1>
+      <p class="hero-desc">
+        Kênh cá nhân của <strong style="color:var(--cream);">Đặng Thanh Quang — Nghề Nặng Nghệ</strong> đang tìm một Video Editor Freelancer đồng hành lâu dài. Không phải để "cắt cho nhanh". Mà để giúp một câu chuyện được kể đúng — đúng nhịp, đúng cảm xúc, đúng chiều sâu.
+      </p>
+      <div class="hero-meta-row">
+        <div class="hero-meta">
+          <div class="hero-meta-label">Vị trí</div>
+          <div class="hero-meta-val">Video Editor</div>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-label">Hình thức</div>
+          <div class="hero-meta-val">Freelancer · Remote</div>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-label">Thu nhập</div>
+          <div class="hero-meta-val">100k – 200k / video</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">20<em>+</em></div>
+        <div class="stat-label">Video mỗi tháng — công việc ổn định, không lo thiếu job</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2 <em>ngày</em></div>
+        <div class="stat-label">Deadline mỗi video — đủ để làm kỹ, không làm ẩu</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Ngày 15 hàng tháng — thanh toán đúng hẹn, không phải đòi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT BRAND -->
+<section class="about-brand">
+  <div class="section-tag">01 · Về thương hiệu</div>
+  <h2>Nghề <em>Nặng Nghệ</em> — nơi kể chuyện<br>người làm sáng tạo.</h2>
+  <p class="section-desc">
+    Đây không phải kênh giải trí. Không chạy theo trend sáo rỗng. NNN là không gian <strong style="color:var(--cream);">Đặng Thanh Quang</strong> — CEO & Founder Ngọt Studio — chia sẻ hành trình làm nghề nhiếp ảnh nghệ thuật, xây dựng studio, quản trị đội ngũ sáng tạo, và những câu chuyện "nặng" của người làm nghệ thuật.
+  </p>
+
+  <div class="brand-quote">
+    <div class="brand-quote-mark">"</div>
+    <div class="brand-quote-text">
+      Chân thật. Sâu sắc. Truyền cảm hứng.<br>
+      Không đu trend — <strong>kể chuyện bằng chính trải nghiệm thật.</strong>
+    </div>
+    <div class="brand-quote-sig">— Tinh thần kênh NNN</div>
+  </div>
+
+  <div class="brand-channels">
+    <div class="channel-card">
+      <div class="channel-label">Facebook / Instagram · 01</div>
+      <div class="channel-name">Quang Đặng</div>
+      <div class="channel-desc">Kênh cá nhân — nơi kể chuyện chính, cộng đồng người làm nghề</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-label">TikTok · 02</div>
+      <div class="channel-name">Nghề Nặng Nghệ</div>
+      <div class="channel-desc">Video ngắn — tiếp cận cộng đồng creator trẻ</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORKFLOW -->
+<section>
+  <div class="section-tag">02 · Quy trình làm việc</div>
+  <h2>Hai giai đoạn —<br>từ <em>người mới</em> đến <em>đồng hành</em>.</h2>
+  <p class="section-desc">
+    Không ai bắt đầu đã hiểu gu của một người khác. Vì vậy, quy trình được chia đôi — giai đoạn đầu có bàn giao rõ ràng, giai đoạn sau trao quyền chủ động khi đã thành một phần của kênh.
+  </p>
+
+  <div class="workflow-stages">
+    <div class="stage">
+      <div class="stage-header">
+        <div class="stage-num">01</div>
+        <div class="stage-meta">
+          <div class="stage-label">Tháng 1 – 2</div>
+          <div class="stage-title">Giai đoạn người mới</div>
+        </div>
+      </div>
+      <ul class="stage-list">
+        <li>Nhận <strong>brief + link source gốc + source trám + format chuẩn</strong> qua Zalo/Drive</li>
+        <li>Tải source về, dựng theo format NNN: cắt tiết tấu, color grading, audio mixing, text animation, sub Việt</li>
+        <li>Gửi bản nháp (v1) lên Drive dự án — chờ anh Quang duyệt</li>
+        <li>Chỉnh sửa tối đa <strong>2 vòng revise</strong> theo feedback</li>
+        <li>Upload bản final (kèm project file khi cần) vào folder quy định</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <div class="stage-header">
+        <div class="stage-num">02</div>
+        <div class="stage-meta">
+          <div class="stage-label">Từ tháng 3 trở đi</div>
+          <div class="stage-title">Giai đoạn đồng hành</div>
+        </div>
+      </div>
+      <ul class="stage-list">
+        <li>Tự chủ động vào <strong>kho source trám tổng hợp</strong> của anh Quang lấy tư liệu phù hợp</li>
+        <li>Tự tìm source trám bên ngoài từ nguồn an toàn bản quyền, <em style="font-style:italic;color:var(--gold);">có thể tạo bằng AI</em></li>
+        <li>Chủ động đề xuất ý tưởng cải tiến hiệu ứng, chuyển cảnh, tiết tấu</li>
+        <li>Hiểu gu kênh, cá tính người nói, bắt nhịp câu chuyện mà không cần brief chi tiết</li>
+        <li>Trở thành <strong>người đồng hành tin cậy</strong> — không còn là người nhận việc</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section>
+  <div class="section-tag">03 · Yêu cầu chuyên môn</div>
+  <h2>Ba lớp <em>năng lực</em> —<br>từ kỹ năng đến tâm thế.</h2>
+  <p class="section-desc">
+    Kỹ năng cut-paste ai cũng học được. Nhưng để dựng một video có sức nặng, cần ba thứ: công cụ vững, gu thẩm mỹ rõ ràng, và tâm thế trân trọng nội dung mình đang chạm vào.
+  </p>
+
+  <div class="skills-grid">
+    <div class="skill-col must-have">
+      <div class="skill-col-header">
+        <div class="skill-col-icon">✓</div>
+        <div class="skill-col-title">Kỹ năng bắt buộc</div>
+      </div>
+      <ul class="skill-list">
+        <li>Thành thạo <strong>ít nhất 1</strong> trong: Adobe Premiere Pro, CapCut Pro, DaVinci Resolve, Final Cut Pro</li>
+        <li>Color grading cơ bản — giữ <em>tông điện ảnh, trầm, có chiều sâu</em></li>
+        <li>Audio mixing — <strong>tách tiếng, khử noise, giữ giọng nói rõ ràng giàu cảm xúc</strong>, nhạc nền không lấn voice</li>
+        <li>Video đa định dạng: <strong>9:16 TikTok/Reels</strong>, <strong>1:1 Facebook</strong>, <strong>16:9 YouTube</strong></li>
+        <li>Ghép sub tự động + chỉnh sub Việt <em>đúng chính tả, đúng nhịp lời nói</em> — đây là kỹ năng <strong>quan trọng nhất</strong></li>
+        <li>Xuất file đúng chuẩn từng nền tảng</li>
+      </ul>
+    </div>
+
+    <div class="skill-col">
+      <div class="skill-col-header">
+        <div class="skill-col-icon">◆</div>
+        <div class="skill-col-title">Kỹ năng ưu tiên</div>
+      </div>
+      <ul class="skill-list">
+        <li>Có gu với video <strong>talking-head, vlog kể chuyện, người làm nghề</strong></li>
+        <li>Tham khảo style: <em>Anh Sắc Ánh, Peter McKinnon, Mạnh Vibe</em></li>
+        <li>Biết edit theo <strong>tiết tấu cảm xúc</strong> — không chỉ cut khô khan</li>
+        <li>Biết làm <strong>motion text, lower-third</strong> đẹp, phục vụ highlight câu quote</li>
+        <li>Có laptop/PC đủ mạnh để render 4K mượt mà</li>
+        <li>Có portfolio đã từng edit cho creator nào đó</li>
+      </ul>
+    </div>
+
+    <div class="skill-col">
+      <div class="skill-col-header">
+        <div class="skill-col-icon">❤</div>
+        <div class="skill-col-title">Tố chất mong muốn</div>
+      </div>
+      <ul class="skill-list">
+        <li><strong>Hiểu và trân trọng tinh thần người làm nghệ thuật</strong> — nội dung NNN mang nhiều lớp cảm xúc, triết lý nghề</li>
+        <li>Không edit được nếu chỉ nghĩ "<em>cắt cho nhanh</em>"</li>
+        <li>Cẩn thận, bám deadline, chủ động báo sớm khi gặp vấn đề</li>
+        <li>Thái độ cầu thị, tiếp nhận feedback tích cực</li>
+        <li><strong>Biết lắng nghe khi xem video gốc</strong> — hiểu anh Quang đang nói gì, nhấn gì, câu nào cần để yên</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPENSATION -->
+<section>
+  <div class="section-tag">04 · Thu nhập & chính sách</div>
+  <h2>Minh bạch — từ <em>đơn giá</em><br>đến <em>thưởng viral</em>.</h2>
+  <p class="section-desc">
+    Không có chỗ cho sự lập lờ. Mọi con số đều ghi sẵn: đơn giá, cơ chế thưởng, ngày trả lương. Làm nhiều — hưởng nhiều. Làm tốt — được thưởng. Đến hẹn — chuyển khoản.
+  </p>
+
+  <div class="comp-hero">
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-tag">Loại 01 · Edit phụ</div>
+        <div class="comp-title">Video ngắn đơn giản</div>
+        <div class="comp-price">100k<span> / video</span></div>
+        <div class="comp-desc">
+          Cut-down talking-head, slideshow tư liệu, BTS, video ngắn chạy ảnh theo template có sẵn.
+        </div>
+      </div>
+      <div class="comp-card primary">
+        <div class="comp-tag">Loại 02 · Edit chính thức</div>
+        <div class="comp-title">Video chính lên kênh</div>
+        <div class="comp-price">200k<span> / video</span></div>
+        <div class="comp-desc">
+          Có kịch bản, nhiều cảnh, color grading, sub Việt, nhạc + SFX layered, text animation, kể chuyện trọn vẹn.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bonus-row">
+    <div class="bonus-card">
+      <div class="bonus-icon">◆</div>
+      <div class="bonus-title">Thưởng viral</div>
+      <div class="bonus-desc">Video đạt <strong>≥ 10.000 views</strong> organic → thưởng <strong>+50.000đ</strong>. Đạt <strong>≥ 100.000 views</strong> → thưởng <strong>+200.000đ</strong>.</div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">◆</div>
+      <div class="bonus-title">Thưởng chuyên cần</div>
+      <div class="bonus-desc">Giao đủ <strong>≥ 20 video</strong> đúng hạn, 0 lỗi bảo mật → thưởng <strong>+200.000đ / tháng</strong>.</div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">◆</div>
+      <div class="bonus-title">Cam kết số lượng</div>
+      <div class="bonus-desc">Đảm bảo ~20 video/tháng. Nếu thiếu do phía anh Quang → <strong>cộng dồn</strong> sang tháng sau.</div>
+    </div>
+  </div>
+
+  <div class="payment-note">
+    <div class="payment-item">
+      <div class="payment-label">Ngày thanh toán</div>
+      <div class="payment-val"><strong>Ngày 15</strong>hàng tháng (cho công việc tháng liền trước)</div>
+    </div>
+    <div class="payment-item">
+      <div class="payment-label">Hình thức</div>
+      <div class="payment-val"><strong>Chuyển khoản</strong>qua tài khoản ngân hàng editor đăng ký</div>
+    </div>
+    <div class="payment-item">
+      <div class="payment-label">Thuế TNCN</div>
+      <div class="payment-val"><strong>Editor tự chịu</strong>khấu trừ 10% nếu thu nhập/tháng &gt; 2 triệu</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMMITMENTS -->
+<section>
+  <div class="section-tag">05 · Trách nhiệm & cam kết</div>
+  <h2>Ba ranh giới —<br><em>không</em> được phép đi qua.</h2>
+  <p class="section-desc">
+    Freelancer không có nghĩa là lỏng lẻo. Có ba vùng cần cam kết rõ: chất lượng sản phẩm, bảo mật thông tin, và sự phối hợp. Vi phạm bất kỳ vùng nào đều ảnh hưởng trực tiếp đến hợp tác.
+  </p>
+
+  <div class="commit-grid">
+    <div class="commit-card" data-num="01">
+      <div class="commit-tag">Sản phẩm</div>
+      <div class="commit-title"><em>Đúng hạn.</em><br>Đúng tinh thần.</div>
+      <ul class="commit-list">
+        <li>Hoàn thành đúng <strong>deadline 2 ngày/video</strong> kể từ khi nhận brief đầy đủ</li>
+        <li>Đảm bảo video đúng format, đúng tinh thần kênh NNN</li>
+        <li>Tối đa <strong>2 vòng duyệt</strong> miễn phí. Từ vòng 3+ (nếu đổi brief) tính phí riêng</li>
+        <li>Lỗi do editor (sai format, sai brief, sai chính tả) → sửa miễn phí đến đạt</li>
+      </ul>
+    </div>
+
+    <div class="commit-card" data-num="02">
+      <div class="commit-tag">Bảo mật 100%</div>
+      <div class="commit-title"><em>Không</em> chia sẻ.<br>Không lan truyền.</div>
+      <ul class="commit-list">
+        <li><strong>KHÔNG</strong> đăng, chia sẻ, dùng source gốc ra ngoài dưới bất kỳ hình thức nào</li>
+        <li>Không đưa video chưa công khai lên portfolio khi chưa xin phép</li>
+        <li>Toàn bộ sản phẩm thuộc quyền sở hữu của <strong>anh Đặng Thanh Quang</strong></li>
+        <li>NNN có nhiều quan điểm cá nhân — <strong>tuyệt đối không lan truyền, bình luận, kể lại</strong> ra ngoài</li>
+      </ul>
+    </div>
+
+    <div class="commit-card" data-num="03">
+      <div class="commit-tag">Phối hợp</div>
+      <div class="commit-title"><em>Minh bạch</em>.<br>Chủ động.</div>
+      <ul class="commit-list">
+        <li>Online Zalo nhóm trong giờ hành chính <strong>(8h – 18h)</strong> để trả lời brief</li>
+        <li>Thông báo trước <strong>≥ 24h</strong> nếu bận không nhận được job trong ngày</li>
+        <li>Nghỉ dài (du lịch, việc riêng) → báo trước <strong>≥ 3 ngày</strong></li>
+        <li>Chủ động đề xuất giải pháp khi gặp vấn đề — không im lặng rồi trễ hạn</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TERMINATION -->
+<section>
+  <div class="section-tag">06 · Chấm dứt hợp tác</div>
+  <h2>Rõ ràng — từ <em>bắt đầu</em><br>đến khi <em>dừng lại</em>.</h2>
+  <p class="section-desc">
+    Hai bên cùng có quyền dừng hợp tác. Nhưng cần rõ điều kiện, tránh hiểu lầm về sau. Đây là nguyên tắc bảo vệ cả người làm và thương hiệu.
+  </p>
+
+  <div class="term-wrap">
+    <div class="term-block danger">
+      <div class="term-tag">Phía anh Quang có thể dừng</div>
+      <div class="term-title">Dừng ngay — không báo trước</div>
+      <ul class="term-list">
+        <li>Vi phạm cam kết bảo mật thông tin</li>
+        <li>Trễ deadline ≥ 3 lần/tháng không có lý do chính đáng</li>
+        <li>Sử dụng source cho mục đích cá nhân hoặc bên thứ 3</li>
+        <li>Lan truyền, bình luận tiêu cực về nội dung / con người trong video</li>
+        <li>Thái độ không phù hợp với tinh thần kênh</li>
+      </ul>
+    </div>
+    <div class="term-block">
+      <div class="term-tag">Phía editor muốn dừng</div>
+      <div class="term-title">Dừng có trách nhiệm</div>
+      <ul class="term-list">
+        <li>Báo trước <strong style="color:var(--gold);">ít nhất 7 ngày</strong></li>
+        <li>Hoàn thành nốt các job đã nhận</li>
+        <li>Bàn giao đầy đủ project file, source, tư liệu còn lại</li>
+        <li>Giữ cam kết bảo mật <strong style="color:var(--gold);">vĩnh viễn</strong> sau khi dừng</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-sig">Nghề Nặng Nghệ</div>
+  <div class="footer-tagline">Kể chuyện người làm nghề sáng tạo</div>
+  <div class="footer-rule"></div>
+  <div class="footer-note">Đặng Thanh Quang · Personal Brand · 2026</div>
+</footer>
+
+</body>
+</html>
